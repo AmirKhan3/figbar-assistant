@@ -1,0 +1,55 @@
+{
+  "name": "figbar-assistant",
+  "version": "1.0.0",
+  "description": "Figma plugin for replacing colors with variables",
+  "main": "dist/code.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:ui\" \"npm run dev:code\"",
+    "dev:ui": "vite build --watch --mode development",
+    "dev:code": "esbuild src/code.ts --bundle --outfile=dist/code.js --format=iife --target=es2017 --watch",
+    "build": "npm run build:ui && npm run build:code",
+    "build:ui": "vite build && node scripts/inline-ui.js",
+    "build:code": "esbuild src/code.ts --bundle --outfile=dist/code.js --format=iife --target=es2017 --minify",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "figma",
+    "plugin",
+    "variables",
+    "colors",
+    "design-system"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.122.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "esbuild": "^0.25.0",
+    "terser": "^5.37.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.0.6",
+    "vite-plugin-singlefile": "^2.0.3"
+  },
+  "dependencies": {
+    "@radix-ui/colors": "^3.0.0",
+    "@radix-ui/react-accessible-icon": "^1.1.8",
+    "@radix-ui/react-checkbox": "^1.1.4",
+    "@radix-ui/react-dropdown-menu": "^2.1.5",
+    "@radix-ui/react-icons": "^1.3.2",
+    "@radix-ui/react-label": "^2.1.1",
+    "@radix-ui/react-progress": "^1.1.1",
+    "@radix-ui/react-scroll-area": "^1.2.2",
+    "@radix-ui/react-select": "^2.1.5",
+    "@radix-ui/react-separator": "^1.1.1",
+    "@radix-ui/react-slider": "^1.3.6",
+    "@radix-ui/react-tabs": "^1.1.13",
+    "@radix-ui/react-tooltip": "^1.1.7",
+    "@radix-ui/themes": "^3.2.1",
+    "radix-ui": "^1.4.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
